@@ -1,0 +1,4088 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0">
+
+<title>ПІДТРИМКА ПОРУЧ</title>
+
+<style>
+
+* {
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root {
+
+  --navy:#071b2f;
+  --navy-2:#0b2944;
+  --blue:#123b61;
+
+  --yellow:#ffd500;
+  --yellow-dark:#d9b500;
+
+  --white:#fff;
+  --bg:#eef2f5;
+
+  --text:#17212b;
+  --muted:#687680;
+
+  --border:#d9e1e7;
+
+  --danger:#b71c1c;
+  --danger-bg:#fff1f1;
+
+  --shadow:
+  0 6px 20px rgba(7,27,47,.10);
+
+  --shadow-hover:
+  0 12px 28px rgba(7,27,47,.18);
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+
+  margin:0;
+  min-height:100vh;
+
+  font-family:
+  Arial,
+  Helvetica,
+  sans-serif;
+
+  color:var(--text);
+
+  background:
+  linear-gradient(
+    180deg,
+    #e9eef2 0%,
+    #f7f8fa 100%
+  );
+}
+
+button {
+  font-family:inherit;
+}
+
+
+/* =====================================================
+   ВЕРХНЯ СМУГА
+   ===================================================== */
+
+.top-line {
+
+  width:100%;
+  height:6px;
+
+  background:
+  linear-gradient(
+    to right,
+    var(--yellow) 0%,
+    var(--yellow) 50%,
+    var(--navy) 50%,
+    var(--navy) 100%
+  );
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+header {
+
+  position:relative;
+  overflow:hidden;
+
+  background:
+  linear-gradient(
+    135deg,
+    #06182a 0%,
+    #0b2944 60%,
+    #123b61 100%
+  );
+
+  color:white;
+
+  padding:
+  22px 18px 24px;
+
+  box-shadow:
+  0 4px 18px
+  rgba(0,0,0,.22);
+}
+
+header::after {
+
+  content:"";
+
+  position:absolute;
+
+  right:-80px;
+  top:-100px;
+
+  width:260px;
+  height:260px;
+
+  border:
+  1px solid
+  rgba(255,255,255,.08);
+
+  transform:rotate(45deg);
+
+  animation:
+  headerShape
+  8s
+  ease-in-out
+  infinite;
+}
+
+@keyframes headerShape {
+
+  0% {
+    transform:
+    rotate(45deg)
+    scale(1);
+  }
+
+  50% {
+    transform:
+    rotate(55deg)
+    scale(1.08);
+  }
+
+  100% {
+    transform:
+    rotate(45deg)
+    scale(1);
+  }
+}
+
+.header-inner {
+
+  position:relative;
+  z-index:2;
+
+  max-width:1000px;
+
+  margin:auto;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:18px;
+}
+
+.police-logo {
+
+  width:78px;
+  height:78px;
+
+  object-fit:contain;
+
+  flex-shrink:0;
+
+  filter:
+  drop-shadow(
+    0 3px 5px
+    rgba(0,0,0,.30)
+  );
+
+  animation:
+  logoAppear
+  .8s
+  ease-out;
+}
+
+.right-logo {
+
+  width:78px;
+  height:78px;
+
+  object-fit:contain;
+  flex-shrink:0;
+
+  filter:
+  drop-shadow(
+    0 3px 5px
+    rgba(0,0,0,.30)
+  );
+
+  animation:
+  logoAppear
+  .8s
+  ease-out;
+}
+
+@keyframes logoAppear {
+
+  from {
+    opacity:0;
+    transform:
+    scale(.65)
+    rotate(-12deg);
+  }
+
+  to {
+    opacity:1;
+    transform:
+    scale(1)
+    rotate(0);
+  }
+}
+
+.header-content {
+  flex:1;
+}
+
+.header-title {
+
+  margin:0;
+
+  font-size:28px;
+
+  font-weight:800;
+
+  animation:
+  titleAppear
+  .8s
+  ease-out;
+}
+
+@keyframes titleAppear {
+
+  from {
+    opacity:0;
+    transform:
+    translateX(-20px);
+  }
+
+  to {
+    opacity:1;
+    transform:
+    translateX(0);
+  }
+}
+
+.header-subtitle {
+
+  margin-top:6px;
+
+  color:
+  rgba(255,255,255,.72);
+
+  font-size:12px;
+
+  font-weight:700;
+
+  text-transform:uppercase;
+
+  letter-spacing:1px;
+}
+
+.yellow-line {
+
+  width:58px;
+  height:4px;
+
+  margin-top:10px;
+
+  border-radius:3px;
+
+  background:
+  var(--yellow);
+
+  animation:
+  yellowLineAppear
+  1s
+  ease-out;
+}
+
+@keyframes yellowLineAppear {
+
+  from {
+    width:0;
+    opacity:0;
+  }
+
+  to {
+    width:58px;
+    opacity:1;
+  }
+}
+
+
+/* =====================================================
+   CONTAINER
+   ===================================================== */
+
+.container {
+
+  width:100%;
+  max-width:1000px;
+
+  margin:auto;
+
+  padding:
+  28px 18px 45px;
+}
+
+
+/* =====================================================
+   PAGE HEADING
+   ===================================================== */
+
+.page-heading {
+  margin-bottom:20px;
+}
+
+.page-heading-label {
+
+  margin-bottom:6px;
+
+  color:var(--blue);
+
+  font-size:11px;
+
+  font-weight:800;
+
+  letter-spacing:1.5px;
+
+  text-transform:uppercase;
+}
+
+.page-heading h2 {
+
+  margin:0;
+
+  color:var(--navy);
+
+  font-size:27px;
+
+  font-weight:800;
+}
+
+.page-heading p {
+
+  margin:
+  8px 0 0;
+
+  color:var(--muted);
+
+  font-size:15px;
+
+  line-height:1.5;
+}
+
+
+/* =====================================================
+   ALERT
+   ===================================================== */
+
+.safety-alert {
+
+  margin-bottom:22px;
+
+  padding:20px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #fffde9 0%,
+    #fff7c4 100%
+  );
+
+  border:
+  1px solid
+  #eed45b;
+
+  border-left:
+  7px solid
+  var(--yellow-dark);
+
+  border-radius:5px;
+
+  box-shadow:
+  0 6px 18px
+  rgba(130,104,0,.08);
+
+  animation:
+  alertAppear
+  .7s
+  ease-out;
+}
+
+@keyframes alertAppear {
+
+  from {
+    opacity:0;
+    transform:
+    translateY(12px);
+  }
+
+  to {
+    opacity:1;
+    transform:
+    translateY(0);
+  }
+}
+
+.safety-alert-title {
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  margin-bottom:8px;
+
+  color:var(--navy);
+
+  font-size:17px;
+
+  font-weight:900;
+}
+
+.safety-alert-icon {
+
+  width:31px;
+  height:31px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  background:
+  var(--yellow);
+
+  color:
+  var(--navy);
+
+  font-size:18px;
+
+  font-weight:900;
+
+  animation:
+  warningPulse
+  2s infinite;
+}
+
+@keyframes warningPulse {
+
+  0%,100% {
+    transform:scale(1);
+  }
+
+  50% {
+    transform:scale(1.08);
+  }
+}
+
+.safety-alert-text {
+
+  color:#29343d;
+
+  font-size:15px;
+
+  line-height:1.55;
+
+  font-weight:600;
+}
+
+
+/* =====================================================
+   КАРТКИ
+   ===================================================== */
+
+#sections,
+#categories {
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(
+    auto-fit,
+    minmax(250px,1fr)
+  );
+
+  gap:17px;
+}
+
+.section-card,
+.category-card {
+
+  position:relative;
+
+  width:100%;
+
+  min-height:150px;
+
+  padding:22px;
+
+  overflow:hidden;
+
+  border:
+  1px solid
+  var(--border);
+
+  border-left:
+  5px solid
+  var(--yellow);
+
+  border-radius:5px;
+
+  background:white;
+
+  text-align:left;
+
+  cursor:pointer;
+
+  box-shadow:
+  var(--shadow);
+
+  transition:
+  transform .18s ease,
+  box-shadow .18s ease;
+
+  animation:
+  cardAppear
+  .5s
+  ease-out;
+}
+
+.section-card:hover,
+.category-card:hover {
+
+  transform:
+  translateY(-4px);
+
+  box-shadow:
+  var(--shadow-hover);
+}
+
+@keyframes cardAppear {
+
+  from {
+    opacity:0;
+    transform:
+    translateY(15px);
+  }
+
+  to {
+    opacity:1;
+    transform:
+    translateY(0);
+  }
+}
+
+.section-icon,
+.category-icon {
+
+  width:48px;
+  height:48px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  margin-bottom:14px;
+
+  border-radius:5px;
+
+  background:
+  var(--navy);
+
+  color:
+  var(--yellow);
+
+  font-size:25px;
+}
+
+.category-icon {
+
+  width:60px;
+  height:60px;
+
+  font-size:31px;
+}
+
+.section-name,
+.category-name {
+
+  margin-bottom:7px;
+
+  color:var(--navy);
+
+  font-size:19px;
+
+  line-height:1.25;
+
+  font-weight:800;
+}
+
+.category-name {
+  font-size:21px;
+}
+
+.section-description,
+.category-description {
+
+  color:var(--muted);
+
+  font-size:14px;
+
+  line-height:1.5;
+}
+
+
+/* =====================================================
+   CONTENT
+   ===================================================== */
+
+#content {
+  margin-top:0;
+}
+
+.back-button {
+
+  display:inline-flex;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  border:none;
+
+  border-radius:4px;
+
+  padding:
+  12px 17px;
+
+  margin-bottom:18px;
+
+  background:
+  var(--navy);
+
+  color:white;
+
+  font-size:14px;
+
+  font-weight:700;
+
+  cursor:pointer;
+}
+
+.back-button:hover {
+  background:var(--blue);
+}
+
+.selected-section-title {
+
+  margin-bottom:20px;
+
+  padding:20px;
+
+  border:
+  1px solid
+  var(--border);
+
+  border-left:
+  6px solid
+  var(--yellow);
+
+  border-radius:5px;
+
+  background:white;
+
+  box-shadow:
+  var(--shadow);
+
+  animation:
+  contentAppear
+  .45s
+  ease-out;
+}
+
+@keyframes contentAppear {
+
+  from {
+    opacity:0;
+    transform:
+    translateY(12px);
+  }
+
+  to {
+    opacity:1;
+    transform:
+    translateY(0);
+  }
+}
+
+.selected-section-icon {
+
+  font-size:34px;
+
+  margin-bottom:8px;
+}
+
+.selected-section-name {
+
+  color:var(--navy);
+
+  font-size:26px;
+
+  font-weight:800;
+}
+
+
+/* =====================================================
+   КРОКИ
+   ===================================================== */
+
+.step-block {
+
+  margin-bottom:14px;
+
+  border:
+  1px solid
+  var(--border);
+
+  border-radius:5px;
+
+  background:white;
+
+  box-shadow:
+  var(--shadow);
+
+  overflow:hidden;
+
+  animation:
+  stepAppear
+  .45s
+  ease-out;
+}
+
+@keyframes stepAppear {
+
+  from {
+    opacity:0;
+    transform:
+    translateY(10px);
+  }
+
+  to {
+    opacity:1;
+    transform:
+    translateY(0);
+  }
+}
+
+.step-header {
+
+  width:100%;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:15px;
+
+  padding:
+  18px 20px;
+
+  border:none;
+
+  background:
+  var(--navy);
+
+  color:white;
+
+  text-align:left;
+
+  cursor:pointer;
+}
+
+.step-header:hover {
+  background:var(--blue);
+}
+
+.step-header-left {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  min-width:0;
+
+  flex:1;
+}
+
+.step-number {
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  flex-shrink:0;
+
+  min-width:82px;
+
+  min-height:38px;
+
+  padding:
+  6px 10px;
+
+  border-radius:3px;
+
+  background:
+  var(--yellow);
+
+  color:
+  var(--navy);
+
+  font-size:13px;
+
+  font-weight:900;
+
+  line-height:1.2;
+
+  white-space:normal;
+
+  text-align:center;
+}
+
+.step-title {
+
+  font-size:18px;
+
+  line-height:1.35;
+
+  font-weight:800;
+
+  word-break:break-word;
+}
+
+.step-arrow {
+
+  flex-shrink:0;
+
+  font-size:20px;
+
+  transition:
+  transform .2s ease;
+}
+
+.step-block.open
+.step-arrow {
+
+  transform:
+  rotate(180deg);
+}
+
+.step-content {
+
+  display:none;
+
+  padding:
+  8px 12px 12px;
+}
+
+.step-block.open
+.step-content {
+
+  display:block;
+
+  animation:
+  subpointsAppear
+  .25s ease-out;
+}
+
+@keyframes subpointsAppear {
+
+  from {
+    opacity:0;
+    transform:
+    translateY(-5px);
+  }
+
+  to {
+    opacity:1;
+    transform:
+    translateY(0);
+  }
+}
+
+.subpoint-card {
+
+  margin:
+  8px 0;
+
+  padding:20px;
+
+  border:
+  1px solid
+  var(--border);
+
+  border-left:
+  5px solid
+  var(--yellow);
+
+  border-radius:4px;
+
+  background:white;
+
+  box-shadow:
+  0 3px 12px
+  rgba(7,27,47,.07);
+}
+
+.subpoint-number {
+
+  display:inline-flex;
+
+  align-items:center;
+
+  min-height:26px;
+
+  padding:
+  4px 9px;
+
+  margin-bottom:10px;
+
+  border-radius:3px;
+
+  background:#edf1f4;
+
+  color:var(--navy);
+
+  font-size:12px;
+
+  font-weight:900;
+}
+
+.subpoint-title {
+
+  margin-bottom:12px;
+
+  color:var(--navy);
+
+  font-size:21px;
+
+  line-height:1.3;
+
+  font-weight:800;
+}
+
+.subpoint-text {
+
+  color:#29343d;
+
+  font-size:16px;
+
+  line-height:1.65;
+
+  white-space:pre-line;
+}
+
+
+/* =====================================================
+   PHOTO
+   ===================================================== */
+
+.photo-container {
+
+  width:100%;
+
+  margin-top:20px;
+
+  padding-top:18px;
+
+  border-top:
+  1px solid
+  var(--border);
+
+  text-align:center;
+}
+
+.photo-container img {
+
+  display:block;
+
+  width:100%;
+
+  max-width:760px;
+
+  max-height:620px;
+
+  margin:auto;
+
+  object-fit:contain;
+
+  border-radius:4px;
+
+  box-shadow:
+  0 8px 24px
+  rgba(7,27,47,.18);
+}
+
+
+/* =====================================================
+   VIDEO
+   ===================================================== */
+
+.video-container {
+
+  width:100%;
+
+  margin-top:20px;
+
+  padding-top:18px;
+
+  border-top:
+  1px solid
+  var(--border);
+}
+
+.video-title {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  margin-bottom:12px;
+
+  color:var(--navy);
+
+  font-size:15px;
+
+  font-weight:900;
+}
+
+.video-wrapper {
+
+  position:relative;
+
+  width:100%;
+
+  max-width:800px;
+
+  margin:auto;
+
+  overflow:hidden;
+
+  border-radius:6px;
+
+  background:#000;
+
+  box-shadow:
+  0 8px 24px
+  rgba(7,27,47,.20);
+
+  aspect-ratio:16/9;
+}
+
+.video-wrapper iframe {
+
+  position:absolute;
+
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  border:0;
+}
+
+
+/* =====================================================
+   ПОВІДОМЛЕННЯ
+   ===================================================== */
+
+.message {
+
+  width:100%;
+
+  padding:
+  28px 22px;
+
+  border:
+  1px solid
+  var(--border);
+
+  border-radius:5px;
+
+  background:white;
+
+  color:var(--muted);
+
+  text-align:center;
+
+  line-height:1.55;
+
+  box-shadow:
+  var(--shadow);
+}
+
+.message-icon {
+
+  margin-bottom:10px;
+
+  font-size:32px;
+}
+
+.error {
+
+  border:
+  1px solid
+  #efb5b5;
+
+  border-left:
+  6px solid
+  var(--danger);
+
+  background:
+  var(--danger-bg);
+
+  color:
+  var(--danger);
+}
+
+
+/* =====================================================
+   LOADING
+   ===================================================== */
+
+.loading {
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+}
+
+.loading-dot {
+
+  width:8px;
+  height:8px;
+
+  border-radius:50%;
+
+  background:
+  var(--yellow-dark);
+
+  animation:
+  loading
+  1s infinite
+  ease-in-out;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay:.15s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay:.30s;
+}
+
+@keyframes loading {
+
+  0%,80%,100% {
+    transform:scale(.65);
+    opacity:.45;
+  }
+
+  40% {
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.footer {
+
+  margin-top:35px;
+
+  padding-top:18px;
+
+  border-top:
+  1px solid
+  var(--border);
+
+  color:#7b8790;
+
+  font-size:11px;
+
+  font-weight:700;
+
+  letter-spacing:1px;
+
+  text-align:center;
+
+  text-transform:uppercase;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media(max-width:650px) {
+
+  header {
+    padding:
+    17px 14px 19px;
+  }
+
+  .header-inner {
+    gap:12px;
+  }
+
+  .police-logo,
+  .right-logo {
+    width:52px;
+    height:52px;
+  }
+
+  .header-title {
+    font-size:22px;
+  }
+
+  .container {
+    padding:
+    20px 12px 35px;
+  }
+
+  .page-heading h2 {
+    font-size:23px;
+  }
+
+  #sections,
+  #categories {
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .section-card,
+  .category-card {
+    min-height:125px;
+    padding:18px;
+  }
+
+  .safety-alert {
+    padding:17px;
+    margin-bottom:17px;
+  }
+
+  .selected-section-title {
+    padding:17px;
+  }
+
+  .selected-section-name {
+    font-size:22px;
+  }
+
+  .step-header {
+    padding:
+    15px 14px;
+
+    align-items:flex-start;
+  }
+
+  .step-header-left {
+    align-items:flex-start;
+    gap:9px;
+  }
+
+  .step-title {
+    font-size:15px;
+  }
+
+  .step-number {
+    min-width:70px;
+    min-height:31px;
+    padding:5px 7px;
+    font-size:11px;
+  }
+
+  .step-content {
+    padding:
+    5px 7px 8px;
+  }
+
+  .subpoint-card {
+    padding:17px;
+  }
+
+  .subpoint-title {
+    font-size:19px;
+  }
+
+  .subpoint-text {
+    font-size:15px;
+  }
+
+  .back-button {
+    width:100%;
+  }
+}
+
+
+/* =====================================================
+   ПЕРЕГЛЯД ФОТО НА ВЕСЬ ЕКРАН
+   Працює тільки для фото методички
+   ===================================================== */
+
+.photo-container img {
+  cursor:zoom-in;
+  touch-action:pan-y;
+}
+
+.photo-lightbox {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(0,0,0,.88);
+  overscroll-behavior:contain;
+}
+
+.photo-lightbox.open {
+  display:flex;
+}
+
+.photo-lightbox-image {
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  border-radius:6px;
+  box-shadow:0 10px 40px rgba(0,0,0,.45);
+  transform-origin:center center;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-user-drag:none;
+  touch-action:none;
+}
+
+.photo-lightbox-image.dragging {
+  cursor:grabbing;
+}
+
+.photo-lightbox-close {
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:46px;
+  height:46px;
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  font-size:30px;
+  line-height:1;
+  cursor:pointer;
+  z-index:2;
+}
+
+.photo-lightbox-close:hover {
+  background:rgba(255,255,255,.28);
+}
+
+.photo-lightbox-hint {
+  position:absolute;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+  color:rgba(255,255,255,.78);
+  font-size:13px;
+  text-align:center;
+  pointer-events:none;
+}
+
+body.photo-lightbox-open {
+  overflow:hidden;
+}
+
+@media (max-width:600px) {
+  .photo-lightbox {
+    padding:10px;
+  }
+
+  .photo-lightbox-close {
+    top:10px;
+    right:10px;
+    width:42px;
+    height:42px;
+    font-size:27px;
+  }
+
+  .photo-lightbox-hint {
+    bottom:10px;
+    font-size:12px;
+  }
+}
+
+
+/* =====================================================
+   ПОШУК ПО ВСІЙ МЕТОДИЧЦІ
+   ===================================================== */
+
+.search-panel {
+  margin-bottom:20px;
+  padding:16px;
+  background:white;
+  border:1px solid var(--border);
+  border-left:5px solid var(--yellow);
+  border-radius:5px;
+  box-shadow:var(--shadow);
+}
+
+.search-row {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.search-input-wrap {
+  position:relative;
+  flex:1;
+}
+
+.search-input {
+  width:100%;
+  min-height:46px;
+  padding:12px 42px 12px 42px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  outline:none;
+  color:var(--text);
+  background:#fff;
+  font-size:16px;
+}
+
+.search-input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(18,59,97,.10);
+}
+
+.search-icon {
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:18px;
+  pointer-events:none;
+}
+
+.search-clear {
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:50%;
+  background:#edf1f4;
+  color:var(--navy);
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+  display:none;
+}
+
+.search-clear.show {
+  display:block;
+}
+
+.search-status {
+  margin-top:9px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.search-results {
+  margin-top:14px;
+  display:grid;
+  gap:9px;
+}
+
+.search-result {
+  width:100%;
+  padding:14px 15px;
+  border:1px solid var(--border);
+  border-left:4px solid var(--yellow);
+  border-radius:4px;
+  background:#fff;
+  text-align:left;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(7,27,47,.06);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+
+.search-result:hover {
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+}
+
+.search-result-title {
+  color:var(--navy);
+  font-size:16px;
+  font-weight:800;
+  line-height:1.35;
+}
+
+.search-result-path {
+  margin-top:4px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.4;
+}
+
+.search-result-snippet {
+  margin-top:7px;
+  color:#3c4851;
+  font-size:13px;
+  line-height:1.45;
+}
+
+.search-result mark {
+  padding:0 2px;
+  border-radius:2px;
+  background:#fff0a3;
+  color:inherit;
+}
+
+.search-empty {
+  padding:16px;
+  border:1px dashed var(--border);
+  border-radius:4px;
+  color:var(--muted);
+  text-align:center;
+  background:#f9fafb;
+}
+
+.breadcrumb {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+  margin-bottom:16px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+
+.breadcrumb button {
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.breadcrumb button:hover {
+  text-decoration:underline;
+}
+
+.breadcrumb-separator {
+  color:#9aa5ad;
+}
+
+.breadcrumb-current {
+  color:var(--navy);
+  font-weight:700;
+}
+
+@media(max-width:650px) {
+  .search-panel {
+    padding:12px;
+  }
+
+  .search-input {
+    min-height:44px;
+    font-size:16px;
+  }
+
+  .search-status {
+    font-size:12px;
+  }
+
+  .breadcrumb {
+    font-size:12px;
+    margin-bottom:12px;
+  }
+
+  .breadcrumb button,
+  .breadcrumb-current {
+    font-size:12px;
+  }
+}
+
+
+/* =====================================================
+   ІНТЕРАКТИВНИЙ ЧЕК-ЛИСТ
+   ===================================================== */
+.checklist-box{
+  margin:0 0 20px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-left:6px solid var(--yellow);
+  border-radius:5px;
+  background:#fff;
+  box-shadow:var(--shadow);
+}
+.checklist-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:14px;
+}
+.checklist-title{
+  margin:0;
+  color:var(--navy);
+  font-size:19px;
+  font-weight:900;
+}
+.checklist-note{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.45;
+}
+.checklist-reset{
+  flex-shrink:0;
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:8px 10px;
+  background:#f5f7f9;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.checklist-reset:hover{background:#e9eef2}
+.checklist-progress-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:14px 0 8px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:900;
+}
+.checklist-progress-track{
+  width:100%;
+  height:9px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#e8edf1;
+}
+.checklist-progress-bar{
+  width:0%;
+  height:100%;
+  border-radius:999px;
+  background:var(--yellow);
+  transition:width .2s ease;
+}
+.checklist-items{display:grid;gap:8px;margin-top:14px}
+.checklist-item{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:#fff;
+  cursor:pointer;
+  text-align:left;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.checklist-item:hover{background:#f8fafb;transform:translateY(-1px)}
+.checklist-item.done{background:#f4f8f5;border-color:#c8d8cd}
+.checklist-check{
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #aab6bf;
+  border-radius:4px;
+  background:#fff;
+  color:var(--navy);
+  font-size:14px;
+  font-weight:900;
+  line-height:1;
+}
+.checklist-item.done .checklist-check{background:var(--yellow);border-color:var(--yellow-dark)}
+.checklist-item-text{color:var(--text);font-size:14px;line-height:1.45;font-weight:700}
+.checklist-item.done .checklist-item-text{text-decoration:line-through;text-decoration-thickness:1px;opacity:.72}
+.checklist-success{
+  display:none;
+  margin-top:14px;
+  padding:12px 14px;
+  border:1px solid #c8d8cd;
+  border-radius:4px;
+  background:#f4f8f5;
+  color:#214b2d;
+  font-size:14px;
+  line-height:1.45;
+  font-weight:800;
+}
+.checklist-success.show{display:block}
+.checklist-next{
+  display:none;
+  margin-top:10px;
+  border:none;
+  border-radius:4px;
+  padding:11px 14px;
+  background:var(--navy);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+}
+.checklist-next.show{display:inline-flex}
+@media(max-width:600px){
+  .checklist-head{display:block}
+  .checklist-reset{margin-top:10px}
+  .checklist-item{padding:12px}
+}
+
+</style>
+
+  <meta name="theme-color" content="#071b2f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+
+<body>
+
+
+<!-- Перегляд фото методички на весь екран -->
+<div id="photoLightbox" class="photo-lightbox" aria-hidden="true">
+  <button id="photoLightboxClose" class="photo-lightbox-close" type="button" aria-label="Закрити">&times;</button>
+  <img id="photoLightboxImage" class="photo-lightbox-image" src="" alt="Фото">
+  <div class="photo-lightbox-hint">Збільшуйте двома пальцями • натисніть ✕ для закриття</div>
+</div>
+
+<div class="top-line"></div>
+
+
+<header>
+
+  <div class="header-inner">
+
+    <img
+      class="police-logo"
+      src="https://drive.google.com/thumbnail?id=1wRT5RNvXQaCZfNxvTmVSGpKUQp5yLze6&sz=w500"
+      alt="Національна поліція України"
+    >
+
+    <div class="header-content">
+
+      <h1 class="header-title">
+        Заради безпеки - підтримка поруч
+      </h1>
+
+
+      <div class="header-subtitle">
+        НАВЧАЛЬНІ МАТЕРІАЛИ
+      </div>
+
+      <div class="yellow-line"></div>
+
+    </div>
+
+    <img
+      class="right-logo"
+      src="https://drive.google.com/thumbnail?id=1kftq38GNZK7d0AkLXYOirwtV4aW-SFed&sz=w500"
+      alt="Другий логотип"
+    >
+
+  </div>
+
+</header>
+
+
+<main class="container">
+
+<div id="searchPanel" class="search-panel">
+  <div class="search-row">
+    <div class="search-input-wrap">
+      <span class="search-icon">🔎</span>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Пошук по всій методичці..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button
+        id="searchClear"
+        class="search-clear"
+        type="button"
+        aria-label="Очистити пошук"
+      >×</button>
+    </div>
+  </div>
+  <div id="searchStatus" class="search-status">
+    Введіть щонайменше 2 символи. Пошук працює по всій методичці.
+  </div>
+  <div id="searchResults" class="search-results" style="display:none;"></div>
+</div>
+
+<div id="breadcrumb" class="breadcrumb"></div>
+
+
+<!-- =====================================================
+     ЗАГОЛОВОК
+     ===================================================== -->
+
+<div
+  id="pageHeading"
+  class="page-heading"
+>
+
+  <div class="page-heading-label">
+    Навчальний інформаційний ресурс
+  </div>
+
+  <h2 id="mainHeading">
+    Оберіть напрям
+  </h2>
+
+  <p id="mainDescription">
+    Оберіть категорію навчальних матеріалів.
+  </p>
+
+</div>
+
+
+<!-- =====================================================
+     ПОПЕРЕДЖЕННЯ
+     ===================================================== -->
+
+<div
+  id="safetyAlert"
+  class="safety-alert"
+>
+
+  <div class="safety-alert-title">
+
+    <div class="safety-alert-icon">
+      !
+    </div>
+
+    НАЙГОЛОВНІШЕ
+
+  </div>
+
+  <div class="safety-alert-text">
+
+    Перед наданням допомоги переконайтеся
+    у відсутності небезпеки для себе.
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     КАТЕГОРІЇ
+     ===================================================== -->
+
+<div id="categories">
+
+  <div class="message">
+
+    <div class="loading">
+
+      <span class="loading-dot"></span>
+      <span class="loading-dot"></span>
+      <span class="loading-dot"></span>
+
+    </div>
+
+    <div style="margin-top:12px;">
+      Завантаження...
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     РОЗДІЛИ
+     ===================================================== -->
+
+<div id="sections"
+     style="display:none;">
+</div>
+
+
+<!-- =====================================================
+     КОНТЕНТ
+     ===================================================== -->
+
+<div id="content"></div>
+
+
+<div class="footer">
+
+  БЕЗПЕКА ПОРУЧ
+  •
+  Навчальні матеріали
+
+</div>
+
+</main>
+
+
+<script src="offline-data.js"></script>
+<script>
+
+
+// =====================================================
+
+// Офлайн-адаптер: замінює Google Apps Script локальними даними.
+(function () {
+  const data = window.OFFLINE_APP_DATA || { sections: [], content: [] };
+  function active(value) {
+    return value === true || ['TRUE', 'ТАК', 'YES', '1'].includes(String(value || '').trim().toUpperCase());
+  }
+  function contentFor(sectionId) {
+    return data.content
+      .filter(item => String(item['Розділ'] || '').trim() === String(sectionId || '').trim() && active(item['Активний']))
+      .map(item => {
+        const photo = String(item['Фото'] || '').trim();
+        const match = photo.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || photo.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        return Object.assign({}, item, { ФотоID: match ? match[1] : '' });
+      })
+      .sort(function (a, b) {
+        const stepA = parseFloat(String(a['Крок'] || '').replace(',', '.')) || 0;
+        const stepB = parseFloat(String(b['Крок'] || '').replace(',', '.')) || 0;
+        if (stepA !== stepB) return stepA - stepB;
+        return String(a['Підпункт'] || '').localeCompare(String(b['Підпункт'] || ''), 'uk', { numeric: true, sensitivity: 'base' });
+      });
+  }
+  function runner(success, failure) {
+    return {
+      withSuccessHandler: function (callback) { return runner(callback, failure); },
+      withFailureHandler: function (callback) { return runner(success, callback); },
+      getSections: function () {
+        setTimeout(function () {
+          try { success((data.sections || []).filter(item => active(item['Активний']))); }
+          catch (error) { if (failure) failure(error); }
+        }, 0);
+      },
+      getContent: function (sectionId) {
+        setTimeout(function () {
+          try { success(contentFor(sectionId)); }
+          catch (error) { if (failure) failure(error); }
+        }, 0);
+      }
+    };
+  }
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  window.google.script.run = runner(function () {});
+})();
+
+// HTML SECURITY
+// =====================================================
+
+
+// =====================================================
+// ПОШУК + НАВІГАЦІЯ
+// =====================================================
+
+let contentCache = {};
+let searchTimer = null;
+let searchRequestId = 0;
+let currentNavigation = {
+  categoryName: '',
+  sectionName: ''
+};
+
+function normalizeSearchText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function getSearchItemText(item) {
+  return [
+    item['Підпункт'],
+    item['Заголовок'],
+    item['Текст'],
+    item['Крок']
+  ].filter(Boolean).join(' ');
+}
+
+function setBreadcrumb(categoryName, sectionName) {
+  const box = document.getElementById('breadcrumb');
+  if (!box) return;
+
+  box.innerHTML = '';
+
+  const home = document.createElement('button');
+  home.type = 'button';
+  home.textContent = 'Головна';
+  home.addEventListener('click', function() {
+    showCategories(allSections);
+  });
+  box.appendChild(home);
+
+  if (categoryName) {
+    const sep1 = document.createElement('span');
+    sep1.className = 'breadcrumb-separator';
+    sep1.textContent = '›';
+    box.appendChild(sep1);
+
+    const category = document.createElement('button');
+    category.type = 'button';
+    category.textContent = categoryName;
+    category.addEventListener('click', function() {
+      showCategory(
+        categoryName,
+        allSections.filter(function(section) {
+          return section['Категорія'] === categoryName;
+        })
+      );
+    });
+    box.appendChild(category);
+  }
+
+  if (sectionName) {
+    const sep2 = document.createElement('span');
+    sep2.className = 'breadcrumb-separator';
+    sep2.textContent = '›';
+    box.appendChild(sep2);
+
+    const current = document.createElement('span');
+    current.className = 'breadcrumb-current';
+    current.textContent = sectionName;
+    box.appendChild(current);
+  }
+}
+
+function escapeRegExp(value) {
+  return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlightSearchText(text, query) {
+  const safeText = escapeHtml(text || '');
+  if (!query) return safeText;
+
+  const escaped = escapeRegExp(query);
+  if (!escaped) return safeText;
+
+  const regex = new RegExp('(' + escaped + ')', 'ig');
+  return safeText.replace(regex, '<mark>$1</mark>');
+}
+
+function makeSnippet(text, query) {
+  const source = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!source) return '';
+
+  const normalizedSource = normalizeSearchText(source);
+  const normalizedQuery = normalizeSearchText(query);
+  const index = normalizedSource.indexOf(normalizedQuery);
+
+  if (index < 0) {
+    return source.length > 180
+      ? source.slice(0, 180) + '…'
+      : source;
+  }
+
+  const start = Math.max(0, index - 65);
+  const end = Math.min(source.length, index + normalizedQuery.length + 115);
+
+  let result = source.slice(start, end);
+  if (start > 0) result = '…' + result;
+  if (end < source.length) result += '…';
+
+  return result;
+}
+
+function getCachedContent(sectionId) {
+  return contentCache[String(sectionId)];
+}
+
+function loadSectionForSearch(section) {
+  const id = String(section['ID'] || '');
+
+  if (!id) {
+    return Promise.resolve([]);
+  }
+
+  const cached = getCachedContent(id);
+
+  if (cached) {
+    return Promise.resolve(cached);
+  }
+
+  const data = window.OFFLINE_APP_DATA || { content: [] };
+  const result = (data.content || []).filter(function(item) {
+    return String(item['Розділ'] || '').trim() === id && (item['Активний'] === true || String(item['Активний'] || '').toUpperCase() === 'TRUE');
+  });
+  contentCache[id] = result;
+  return Promise.resolve(result);
+}
+
+async function buildSearchIndex(requestId) {
+  const sections = allSections.slice();
+  const results = [];
+  let nextIndex = 0;
+  const workerCount = Math.min(3, sections.length);
+
+  async function worker() {
+    while (nextIndex < sections.length) {
+      const index = nextIndex++;
+      const section = sections[index];
+
+      const items = await loadSectionForSearch(section);
+
+      if (requestId !== searchRequestId) {
+        return;
+      }
+
+      items.forEach(function(item) {
+        results.push({
+          category: section['Категорія'] || 'Інші матеріали',
+          sectionId: section['ID'],
+          sectionName: section['Назва'] || 'Без назви',
+          sectionIcon: section['Іконка'] || '🛡️',
+          step: String(item['Крок'] || '').trim(),
+          title: item['Заголовок'] || '',
+          text: item['Текст'] || '',
+          subpoint: item['Підпункт'] || ''
+        });
+      });
+    }
+  }
+
+  await Promise.all(
+    Array.from({length: workerCount}, worker)
+  );
+
+  return results;
+}
+
+function searchAllContent(query, requestId) {
+  const status = document.getElementById('searchStatus');
+  const resultsBox = document.getElementById('searchResults');
+
+  if (!status || !resultsBox) return;
+
+  status.textContent = 'Пошук по всій методичці…';
+  resultsBox.style.display = 'grid';
+  resultsBox.innerHTML = `
+    <div class="search-empty">
+      Завантажую текстовий індекс. Фото та відео не завантажуються.
+    </div>
+  `;
+
+  buildSearchIndex(requestId).then(function(index) {
+    if (requestId !== searchRequestId) return;
+
+    const q = normalizeSearchText(query);
+
+    const results = index.filter(function(item) {
+      const haystack = normalizeSearchText([
+        item.category,
+        item.sectionName,
+        item.step,
+        item.title,
+        item.text,
+        item.subpoint
+      ].join(' '));
+
+      return haystack.includes(q);
+    }).slice(0, 50);
+
+    renderSearchResults(results, query);
+  });
+}
+
+function renderSearchResults(results, query) {
+  const status = document.getElementById('searchStatus');
+  const resultsBox = document.getElementById('searchResults');
+
+  if (!status || !resultsBox) return;
+
+  status.textContent =
+    results.length
+      ? 'Знайдено результатів: ' + results.length
+      : 'Нічого не знайдено. Спробуйте іншу частину слова.';
+
+  resultsBox.style.display = 'grid';
+  resultsBox.innerHTML = '';
+
+  if (!results.length) {
+    resultsBox.innerHTML = `
+      <div class="search-empty">
+        За запитом «${escapeHtml(query)}» нічого не знайдено.
+      </div>
+    `;
+    return;
+  }
+
+  results.forEach(function(result) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'search-result';
+
+    const title = result.title || ('Крок ' + result.step);
+
+    const titleBox = document.createElement('div');
+    titleBox.className = 'search-result-title';
+    titleBox.innerHTML = highlightSearchText(title, query);
+
+    const path = document.createElement('div');
+    path.className = 'search-result-path';
+    path.textContent =
+      result.category + ' › ' +
+      result.sectionName +
+      (result.step ? ' › Крок ' + result.step : '');
+
+    const snippet = document.createElement('div');
+    snippet.className = 'search-result-snippet';
+    snippet.innerHTML = highlightSearchText(
+      makeSnippet(result.text || title, query),
+      query
+    );
+
+    button.appendChild(titleBox);
+    button.appendChild(path);
+
+    if (result.text) {
+      button.appendChild(snippet);
+    }
+
+    button.addEventListener('click', function() {
+      openSearchResult(result);
+    });
+
+    resultsBox.appendChild(button);
+  });
+}
+
+function openSearchResult(result) {
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+
+  if (searchInput) searchInput.blur();
+  if (searchResults) searchResults.style.display = 'none';
+
+  const section = allSections.find(function(item) {
+    return String(item['ID']) === String(result.sectionId);
+  });
+
+  if (!section) return;
+
+  showCategory(
+    result.category,
+    allSections.filter(function(item) {
+      return item['Категорія'] === result.category;
+    })
+  );
+
+  loadContent(
+    result.sectionId,
+    result.sectionName,
+    result.sectionIcon,
+    result.category,
+    result.step
+  );
+}
+
+function clearSearch() {
+  const input = document.getElementById('searchInput');
+  const clear = document.getElementById('searchClear');
+  const results = document.getElementById('searchResults');
+  const status = document.getElementById('searchStatus');
+
+  searchRequestId++;
+
+  if (input) input.value = '';
+  if (clear) clear.classList.remove('show');
+  if (results) {
+    results.innerHTML = '';
+    results.style.display = 'none';
+  }
+  if (status) {
+    status.textContent =
+      'Введіть щонайменше 2 символи. Пошук працює по всій методичці.';
+  }
+}
+
+function setupSearch() {
+  const input = document.getElementById('searchInput');
+  const clear = document.getElementById('searchClear');
+
+  if (!input || !clear) return;
+
+  input.addEventListener('input', function() {
+    const query = input.value.trim();
+
+    clear.classList.toggle('show', query.length > 0);
+
+    clearTimeout(searchTimer);
+    searchRequestId++;
+
+    const requestId = searchRequestId;
+
+    if (query.length < 2) {
+      const results = document.getElementById('searchResults');
+      const status = document.getElementById('searchStatus');
+
+      if (results) {
+        results.innerHTML = '';
+        results.style.display = 'none';
+      }
+
+      if (status) {
+        status.textContent =
+          'Введіть щонайменше 2 символи. Пошук працює по всій методичці.';
+      }
+
+      return;
+    }
+
+    searchTimer = setTimeout(function() {
+      searchAllContent(query, requestId);
+    }, 250);
+  });
+
+  clear.addEventListener(
+    'click',
+    clearSearch
+  );
+}
+
+
+function escapeHtml(value) {
+
+  if (
+    value === null ||
+    value === undefined
+  ) {
+    return '';
+  }
+
+  return String(value)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#039;');
+}
+
+
+// =====================================================
+// ПОМИЛКА
+// =====================================================
+
+function showError(message) {
+
+  document.getElementById(
+    'categories'
+  ).innerHTML = `
+
+    <div class="message error">
+
+      <strong>
+        Сталася помилка
+      </strong>
+
+      <br><br>
+
+      ${escapeHtml(message)}
+
+    </div>
+
+  `;
+}
+
+
+// =====================================================
+// ГРУПУВАННЯ КАТЕГОРІЙ
+// =====================================================
+
+function groupSectionsByCategory(sections) {
+
+  const categories = {};
+
+  sections.forEach(function(section) {
+
+    const category =
+      section['Категорія'] ||
+      'Інші матеріали';
+
+    if (!categories[category]) {
+
+      categories[category] = {
+
+        name:category,
+
+        sections:[]
+
+      };
+
+    }
+
+    categories[category]
+      .sections
+      .push(section);
+
+  });
+
+  return Object.values(categories);
+}
+
+
+// =====================================================
+// ІКОНКИ КАТЕГОРІЙ
+// =====================================================
+
+function getCategoryIcon(name) {
+
+  const icons = {
+
+    'Домедична допомога':'🩺',
+
+    'Практичні навички':'🛠️',
+
+    'Засоби зв\'язку':'📡',
+
+    'Обладнання та генератори':'⚙️',
+
+    'Інші матеріали':'📚'
+
+  };
+
+  return icons[name] || '📚';
+}
+
+
+// =====================================================
+// ПОКАЗ КАТЕГОРІЙ
+// =====================================================
+
+function showCategories(sections) {
+
+  const categories =
+    document.getElementById(
+      'categories'
+    );
+
+  const sectionsBox =
+    document.getElementById(
+      'sections'
+    );
+
+  const content =
+    document.getElementById(
+      'content'
+    );
+
+  const pageHeading =
+    document.getElementById(
+      'pageHeading'
+    );
+
+  const safetyAlert =
+    document.getElementById(
+      'safetyAlert'
+    );
+
+  content.innerHTML = '';
+
+  sectionsBox.innerHTML = '';
+
+  sectionsBox.style.display =
+    'none';
+
+  categories.style.display =
+    'grid';
+
+  pageHeading.style.display =
+    'block';
+
+  safetyAlert.style.display =
+    'block';
+
+  currentNavigation.categoryName = '';
+  currentNavigation.sectionName = '';
+  setBreadcrumb('', '');
+
+  document.getElementById(
+    'mainHeading'
+  ).textContent =
+    'Оберіть напрям';
+
+  document.getElementById(
+    'mainDescription'
+  ).textContent =
+    'Оберіть категорію навчальних матеріалів.';
+
+  categories.innerHTML = '';
+
+  const groups =
+    groupSectionsByCategory(
+      sections
+    );
+
+  groups.forEach(function(group) {
+
+    const card =
+      document.createElement(
+        'button'
+      );
+
+    card.type = 'button';
+
+    card.className =
+      'category-card';
+
+
+    const icon =
+      document.createElement(
+        'div'
+      );
+
+    icon.className =
+      'category-icon';
+
+    icon.textContent =
+      getCategoryIcon(
+        group.name
+      );
+
+    card.appendChild(icon);
+
+
+    const name =
+      document.createElement(
+        'div'
+      );
+
+    name.className =
+      'category-name';
+
+    name.textContent =
+      group.name;
+
+    card.appendChild(name);
+
+
+    const description =
+      document.createElement(
+        'div'
+      );
+
+    description.className =
+      'category-description';
+
+    description.textContent =
+      group.sections.length +
+      ' навчальних розділів';
+
+    card.appendChild(
+      description
+    );
+
+
+    card.addEventListener(
+      'click',
+      function() {
+
+        showCategory(
+          group.name,
+          group.sections
+        );
+
+      }
+    );
+
+
+    categories.appendChild(
+      card
+    );
+
+  });
+
+}
+
+
+// =====================================================
+// ПОКАЗ РОЗДІЛІВ КАТЕГОРІЇ
+// =====================================================
+
+function showCategory(
+  categoryName,
+  sections
+) {
+
+  const categories =
+    document.getElementById(
+      'categories'
+    );
+
+  const sectionsBox =
+    document.getElementById(
+      'sections'
+    );
+
+  const content =
+    document.getElementById(
+      'content'
+    );
+
+  const pageHeading =
+    document.getElementById(
+      'pageHeading'
+    );
+
+  const safetyAlert =
+    document.getElementById(
+      'safetyAlert'
+    );
+
+  categories.style.display =
+    'none';
+
+  safetyAlert.style.display =
+    'none';
+
+  pageHeading.style.display =
+    'block';
+
+  currentNavigation.categoryName = categoryName;
+  currentNavigation.sectionName = '';
+  setBreadcrumb(categoryName, '');
+
+  document.getElementById(
+    'mainHeading'
+  ).textContent =
+    categoryName;
+
+  document.getElementById(
+    'mainDescription'
+  ).textContent =
+    'Оберіть навчальний розділ.';
+
+  sectionsBox.innerHTML = '';
+
+  sectionsBox.style.display =
+    'grid';
+
+
+  // НАЗАД
+
+  const back =
+    document.createElement(
+      'button'
+    );
+
+  back.type = 'button';
+
+  back.className =
+    'back-button';
+
+  back.textContent =
+    '← Назад до напрямів';
+
+  back.style.gridColumn =
+    '1 / -1';
+
+  back.addEventListener(
+    'click',
+    function() {
+
+      showCategories(
+        allSections
+      );
+
+    }
+  );
+
+  sectionsBox.appendChild(
+    back
+  );
+
+
+  sections.forEach(
+    function(section) {
+
+      const card =
+        document.createElement(
+          'button'
+        );
+
+      card.type = 'button';
+
+      card.className =
+        'section-card';
+
+
+      const icon =
+        document.createElement(
+          'div'
+        );
+
+      icon.className =
+        'section-icon';
+
+      icon.textContent =
+        section['Іконка'] ||
+        '🛡️';
+
+      card.appendChild(icon);
+
+
+      const name =
+        document.createElement(
+          'div'
+        );
+
+      name.className =
+        'section-name';
+
+      name.textContent =
+        section['Назва'] ||
+        'Без назви';
+
+      card.appendChild(name);
+
+
+      if (
+        section['Опис']
+      ) {
+
+        const description =
+          document.createElement(
+            'div'
+          );
+
+        description.className =
+          'section-description';
+
+        description.textContent =
+          section['Опис'];
+
+        card.appendChild(
+          description
+        );
+
+      }
+
+
+      card.addEventListener(
+        'click',
+        function() {
+
+          loadContent(
+            section['ID'],
+            section['Назва'],
+            section['Іконка'],
+            categoryName
+          );
+
+        }
+      );
+
+
+      sectionsBox.appendChild(
+        card
+      );
+
+    }
+  );
+
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+}
+
+
+// =====================================================
+// ГЛОБАЛЬНИЙ МАСИВ
+// =====================================================
+
+let allSections = [];
+
+
+// =====================================================
+// ЗАВАНТАЖЕННЯ РОЗДІЛІВ
+// =====================================================
+
+function loadSections() {
+
+  const data = window.OFFLINE_APP_DATA || { sections: [], content: [] };
+
+  allSections = (data.sections || []).filter(function(item) {
+    return item['Активний'] === true || String(item['Активний'] || '').toUpperCase() === 'TRUE';
+  });
+
+  if (allSections.length === 0) {
+    showError('Немає активних розділів.');
+    return;
+  }
+
+  showCategories(allSections);
+}
+
+
+
+// =====================================================
+// ГРУПУВАННЯ КРОКІВ
+// =====================================================
+
+function groupBySteps(items) {
+
+  const groups = [];
+
+  const map = {};
+
+  items.forEach(function(item) {
+
+    const step =
+      String(
+        item['Крок'] || ''
+      ).trim();
+
+    if (!map[step]) {
+
+      map[step] = {
+
+        step:step,
+
+        items:[]
+
+      };
+
+      groups.push(
+        map[step]
+      );
+
+    }
+
+    map[step].items.push(
+      item
+    );
+
+  });
+
+  return groups;
+}
+
+
+// =====================================================
+// НАЗВА КРОКУ
+// =====================================================
+
+function getStepTitle(group) {
+
+  if (
+    group &&
+    group.items &&
+    group.items.length
+  ) {
+
+    const first =
+      group.items[0];
+
+    if (
+      first['Заголовок']
+    ) {
+
+      return String(
+        first['Заголовок']
+      ).trim();
+
+    }
+
+  }
+
+  return 'Крок ' +
+    String(
+      group.step || ''
+    );
+}
+
+
+// =====================================================
+// YOUTUBE
+// =====================================================
+
+function getYouTubeId(url) {
+
+  if (!url) {
+    return '';
+  }
+
+  const text =
+    String(url).trim();
+
+  let match =
+    text.match(
+      /[?&]v=([a-zA-Z0-9_-]{6,})/
+    );
+
+  if (match) {
+    return match[1];
+  }
+
+  match =
+    text.match(
+      /youtu\.be\/([a-zA-Z0-9_-]{6,})/
+    );
+
+  if (match) {
+    return match[1];
+  }
+
+  match =
+    text.match(
+      /youtube\.com\/embed\/([a-zA-Z0-9_-]{6,})/
+    );
+
+  if (match) {
+    return match[1];
+  }
+
+  return '';
+}
+
+
+// =====================================================
+// ВІДЕО
+// =====================================================
+
+function createVideo(item) {
+
+  const videoUrl =
+    String(
+      item['Відео'] || ''
+    ).trim();
+
+  if (!videoUrl) {
+    return null;
+  }
+
+  const videoId =
+    getYouTubeId(
+      videoUrl
+    );
+
+  if (!videoId) {
+    return null;
+  }
+
+  const container =
+    document.createElement(
+      'div'
+    );
+
+  container.className =
+    'video-container';
+
+  const title =
+    document.createElement(
+      'div'
+    );
+
+  title.className =
+    'video-title';
+
+  title.textContent =
+    '🎬 Навчальне відео';
+
+  container.appendChild(title);
+
+
+  const wrapper =
+    document.createElement(
+      'div'
+    );
+
+  wrapper.className =
+    'video-wrapper';
+
+
+  const iframe =
+    document.createElement(
+      'iframe'
+    );
+
+  iframe.src =
+    'https://www.youtube-nocookie.com/embed/' +
+    encodeURIComponent(
+      videoId
+    );
+
+  iframe.title =
+    item['Заголовок'] ||
+    'Навчальне відео';
+
+  iframe.setAttribute(
+    'allow',
+    'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+  );
+
+  iframe.setAttribute(
+    'allowfullscreen',
+    ''
+  );
+
+  iframe.loading =
+    'lazy';
+
+  wrapper.appendChild(
+    iframe
+  );
+
+  container.appendChild(
+    wrapper
+  );
+
+  return container;
+}
+
+
+// =====================================================
+// ФОТО
+// =====================================================
+
+function createPhoto(item) {
+  const localPhoto = String(item['Фото'] || '').trim();
+  if (!localPhoto || /^https?:\/\//i.test(localPhoto)) return null;
+
+  const container = document.createElement('div');
+  container.className = 'photo-container';
+
+  const image = document.createElement('img');
+  image.src = localPhoto;
+  image.alt = item['Заголовок'] || 'Фото';
+  image.loading = 'lazy';
+
+  image.addEventListener('click', function() {
+    openPhotoLightbox(image.src, image.alt);
+  });
+
+  container.appendChild(image);
+  return container;
+}
+
+
+
+// =====================================================
+// ПІДПУНКТ
+// =====================================================
+
+function createSubpoint(item) {
+
+  const card =
+    document.createElement(
+      'div'
+    );
+
+  card.className =
+    'subpoint-card';
+
+
+  if (
+    item['Підпункт']
+  ) {
+
+    const number =
+      document.createElement(
+        'div'
+      );
+
+    number.className =
+      'subpoint-number';
+
+    number.textContent =
+      item['Підпункт'];
+
+    card.appendChild(
+      number
+    );
+
+  }
+
+
+  if (
+    item['Заголовок']
+  ) {
+
+    const title =
+      document.createElement(
+        'div'
+      );
+
+    title.className =
+      'subpoint-title';
+
+    title.textContent =
+      item['Заголовок'];
+
+    card.appendChild(
+      title
+    );
+
+  }
+
+
+  if (
+    item['Текст']
+  ) {
+
+    const text =
+      document.createElement(
+        'div'
+      );
+
+    text.className =
+      'subpoint-text';
+
+    text.textContent =
+      item['Текст'];
+
+    card.appendChild(
+      text
+    );
+
+  }
+
+
+  const photo =
+    createPhoto(item);
+
+  if (photo) {
+    card.appendChild(photo);
+  }
+
+
+  const video =
+    createVideo(item);
+
+  if (video) {
+    card.appendChild(video);
+  }
+
+
+  return card;
+}
+
+
+// =====================================================
+// КРОК
+// =====================================================
+
+function createStepBlock(group) {
+
+  const block =
+    document.createElement(
+      'div'
+    );
+
+  block.className =
+    'step-block';
+
+
+  const header =
+    document.createElement(
+      'button'
+    );
+
+  header.type = 'button';
+
+  header.className =
+    'step-header';
+
+
+  const left =
+    document.createElement(
+      'div'
+    );
+
+  left.className =
+    'step-header-left';
+
+
+  const number =
+    document.createElement(
+      'div'
+    );
+
+  number.className =
+    'step-number';
+
+  number.textContent =
+    'КРОК ' +
+    group.step;
+
+
+  const title =
+    document.createElement(
+      'div'
+    );
+
+  title.className =
+    'step-title';
+
+  title.textContent =
+    getStepTitle(group);
+
+
+  left.appendChild(number);
+  left.appendChild(title);
+
+
+  const arrow =
+    document.createElement(
+      'div'
+    );
+
+  arrow.className =
+    'step-arrow';
+
+  arrow.textContent =
+    '▼';
+
+
+  header.appendChild(left);
+  header.appendChild(arrow);
+
+
+  const content =
+    document.createElement(
+      'div'
+    );
+
+  content.className =
+    'step-content';
+
+
+  group.items.forEach(
+    function(item) {
+
+      content.appendChild(
+        createSubpoint(item)
+      );
+
+    }
+  );
+
+
+  header.addEventListener(
+    'click',
+    function() {
+
+      block.classList.toggle(
+        'open'
+      );
+
+    }
+  );
+
+
+  block.appendChild(header);
+  block.appendChild(content);
+
+  return block;
+}
+
+
+// =====================================================
+// ЧЕК-ЛИСТ ПІДГОТОВКИ ДО РОБОТИ
+// =====================================================
+
+const preparationChecklistItems = [
+  'Місце встановлення безпечне: рівна поверхня, достатня вентиляція та вільний вихід вихлопних газів.',
+  'Проведено зовнішній огляд: немає пошкоджень, витоків палива або оливи.',
+  'Рівень моторної оливи знаходиться в допустимих межах.',
+  'Палива достатньо для запланованої роботи.',
+  'Акумулятор підключений та має достатній заряд, якщо передбачений електростартер.',
+  'Кабелі, розетки та електричні з’єднання справні.',
+  'Навантаження відключене перед запуском.',
+  'Органи керування та автомати встановлені у правильне положення.'
+];
+
+function createPreparationChecklist(sectionName) {
+  // Чек-лист є локальною функцією index.html і НЕ залежить
+  // від наявності пунктів цього розділу в Google Таблиці.
+  const normalizedName = String(sectionName || '')
+    .toLowerCase()
+    .replace(/[^а-яіїєґa-z0-9]+/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (
+    !normalizedName.includes('підготов') &&
+    !normalizedName.includes('підгот')
+  ) {
+    return null;
+  }
+
+  const box = document.createElement('div');
+  box.className = 'checklist-box';
+  box.setAttribute('data-checklist-id', 'preparation');
+
+  const head = document.createElement('div');
+  head.className = 'checklist-head';
+
+  const headText = document.createElement('div');
+  headText.innerHTML = `
+    <h3 class="checklist-title">📝 Чек-лист перед запуском</h3>
+    <p class="checklist-note">Відмітьте кожен пункт після перевірки. Стан зберігається у цьому браузері.</p>
+  `;
+
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'checklist-reset';
+  reset.textContent = 'Скинути';
+  reset.addEventListener('click', function(event) {
+    event.stopPropagation();
+    preparationChecklistItems.forEach(function(_, index) {
+      localStorage.removeItem('generator_checklist_preparation_' + index);
+    });
+    renderPreparationChecklist(box);
+  });
+
+  head.appendChild(headText);
+  head.appendChild(reset);
+  box.appendChild(head);
+
+  const progressRow = document.createElement('div');
+  progressRow.className = 'checklist-progress-row';
+  progressRow.innerHTML = `
+    <span class="checklist-progress-text">0 / ${preparationChecklistItems.length} виконано</span>
+    <span class="checklist-percent">0%</span>
+  `;
+  box.appendChild(progressRow);
+
+  const track = document.createElement('div');
+  track.className = 'checklist-progress-track';
+  track.innerHTML = '<div class="checklist-progress-bar"></div>';
+  box.appendChild(track);
+
+  const itemsBox = document.createElement('div');
+  itemsBox.className = 'checklist-items';
+  box.appendChild(itemsBox);
+
+  const success = document.createElement('div');
+  success.className = 'checklist-success';
+  success.textContent = '✅ Усі пункти перевірені. Генератор готовий до переходу до процедури запуску.';
+  box.appendChild(success);
+
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'checklist-next';
+  next.textContent = 'Перейти до запуску ▶';
+  next.addEventListener('click', function(event) {
+    event.stopPropagation();
+    const launch = allSections.find(function(section) {
+      return String(section['Назва'] || '').trim().toLowerCase() === 'запуск';
+    });
+    if (!launch) return;
+    loadContent(
+      launch['ID'],
+      launch['Назва'],
+      launch['Іконка'] || '▶️',
+      launch['Категорія'] || 'Інші матеріали',
+      ''
+    );
+  });
+  box.appendChild(next);
+
+  renderPreparationChecklist(box);
+  return box;
+}
+
+function renderPreparationChecklist(box) {
+  const itemsBox = box.querySelector('.checklist-items');
+  const progressText = box.querySelector('.checklist-progress-text');
+  const percentText = box.querySelector('.checklist-percent');
+  const progressBar = box.querySelector('.checklist-progress-bar');
+  const success = box.querySelector('.checklist-success');
+  const next = box.querySelector('.checklist-next');
+
+  if (!itemsBox) return;
+
+  itemsBox.innerHTML = '';
+  let completed = 0;
+
+  preparationChecklistItems.forEach(function(text, index) {
+    const key = 'generator_checklist_preparation_' + index;
+    const done = localStorage.getItem(key) === '1';
+    if (done) completed++;
+
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'checklist-item' + (done ? ' done' : '');
+
+    const check = document.createElement('span');
+    check.className = 'checklist-check';
+    check.textContent = done ? '✓' : '';
+    check.setAttribute('aria-hidden', 'true');
+
+    const label = document.createElement('span');
+    label.className = 'checklist-item-text';
+    label.textContent = text;
+
+    item.appendChild(check);
+    item.appendChild(label);
+
+    item.addEventListener('click', function() {
+      const currentDone = localStorage.getItem(key) === '1';
+      if (currentDone) {
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, '1');
+      }
+      renderPreparationChecklist(box);
+    });
+
+    itemsBox.appendChild(item);
+  });
+
+  const total = preparationChecklistItems.length;
+  const percent = Math.round((completed / total) * 100);
+
+  if (progressText) progressText.textContent = completed + ' / ' + total + ' виконано';
+  if (percentText) percentText.textContent = percent + '%';
+  if (progressBar) progressBar.style.width = percent + '%';
+  if (success) success.classList.toggle('show', completed === total);
+  if (next) next.classList.toggle('show', completed === total);
+}
+
+
+// =====================================================
+// КОНТЕНТ
+// =====================================================
+
+function loadContent(
+  sectionId,
+  sectionName,
+  sectionIcon,
+  categoryName,
+  targetStep
+) {
+
+  const sections =
+    document.getElementById(
+      'sections'
+    );
+
+  const content =
+    document.getElementById(
+      'content'
+    );
+
+  const pageHeading =
+    document.getElementById(
+      'pageHeading'
+    );
+
+  sections.style.display =
+    'none';
+
+  pageHeading.style.display =
+    'none';
+
+  currentNavigation.categoryName = categoryName || '';
+  currentNavigation.sectionName = sectionName || '';
+  setBreadcrumb(
+    currentNavigation.categoryName,
+    currentNavigation.sectionName
+  );
+
+  content.innerHTML = `
+
+    <div class="message">
+
+      <div class="loading">
+
+        <span class="loading-dot"></span>
+        <span class="loading-dot"></span>
+        <span class="loading-dot"></span>
+
+      </div>
+
+      <div style="margin-top:12px;">
+        Завантаження матеріалів...
+      </div>
+
+    </div>
+
+  `;
+
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+
+  (function(items) {
+
+        contentCache[String(sectionId)] = items || [];
+
+        content.innerHTML = '';
+
+
+        // НАЗАД
+
+        const back =
+          document.createElement(
+            'button'
+          );
+
+        back.type = 'button';
+
+        back.className =
+          'back-button';
+
+        back.textContent =
+          '← Назад до розділів';
+
+
+        back.addEventListener(
+          'click',
+          function() {
+
+            content.innerHTML = '';
+
+            showCategory(
+              categoryName,
+              allSections.filter(
+                function(section) {
+
+                  return (
+                    section['Категорія'] ===
+                    categoryName
+                  );
+
+                }
+              )
+            );
+
+          }
+        );
+
+
+        content.appendChild(
+          back
+        );
+
+
+        // НАЗВА
+
+        const titleBox =
+          document.createElement(
+            'div'
+          );
+
+        titleBox.className =
+          'selected-section-title';
+
+
+        const icon =
+          document.createElement(
+            'div'
+          );
+
+        icon.className =
+          'selected-section-icon';
+
+        icon.textContent =
+          sectionIcon ||
+          '🛡️';
+
+
+        const name =
+          document.createElement(
+            'div'
+          );
+
+        name.className =
+          'selected-section-name';
+
+        name.textContent =
+          sectionName ||
+          'Розділ';
+
+
+        titleBox.appendChild(icon);
+        titleBox.appendChild(name);
+
+        content.appendChild(
+          titleBox
+        );
+
+        // ЧЕК-ЛИСТ: показуємо лише в розділі «Підготовка до роботи»
+        const checklist = createPreparationChecklist(sectionName);
+        if (checklist) {
+          content.appendChild(checklist);
+        }
+
+
+        if (
+          !items ||
+          items.length === 0
+        ) {
+
+          const empty =
+            document.createElement(
+              'div'
+            );
+
+          empty.className =
+            'message';
+
+          empty.innerHTML = `
+
+            <div class="message-icon">
+              📋
+            </div>
+
+            У цьому розділі немає
+            активних матеріалів.
+
+          `;
+
+          content.appendChild(
+            empty
+          );
+
+          return;
+        }
+
+
+        const groups =
+          groupBySteps(
+            items
+          );
+
+
+        groups.forEach(
+          function(group) {
+
+            const block =
+              createStepBlock(group);
+
+            if (
+              targetStep &&
+              String(group.step) === String(targetStep)
+            ) {
+              block.classList.add('open');
+            }
+
+            content.appendChild(block);
+
+          }
+        );
+
+        if (targetStep) {
+          setTimeout(function() {
+
+            const blocks =
+              Array.from(
+                content.querySelectorAll(
+                  '.step-block'
+                )
+              );
+
+            const targetBlock =
+              blocks.find(function(block) {
+
+                const number =
+                  block.querySelector(
+                    '.step-number'
+                  );
+
+                return number &&
+                  number.textContent
+                    .replace('КРОК','')
+                    .trim() ===
+                  String(targetStep);
+
+              });
+
+            if (targetBlock) {
+              targetBlock.scrollIntoView({
+                behavior:'smooth',
+                block:'start'
+              });
+            }
+
+          },100);
+        }
+
+      }
+  })((window.OFFLINE_APP_DATA || {content:[]}).content.filter(function(item){ return String(item['Розділ']||'').trim()===String(sectionId||'').trim() && (item['Активний']===true || String(item['Активний']||'').toUpperCase()==='TRUE'); }).sort(function(a,b){ return (parseFloat(a['Крок'])||0)-(parseFloat(b['Крок'])||0); }));
+
+}
+
+
+
+
+// =====================================================
+// ЗБІЛЬШЕННЯ ФОТО МЕТОДИЧКИ
+// =====================================================
+
+let photoScale = 1;
+let photoX = 0;
+let photoY = 0;
+let photoStartX = 0;
+let photoStartY = 0;
+let photoStartScale = 1;
+let photoDragging = false;
+let photoLastDistance = 0;
+let photoMoved = false;
+
+function getPhotoLightboxElements() {
+  return {
+    box: document.getElementById('photoLightbox'),
+    image: document.getElementById('photoLightboxImage'),
+    close: document.getElementById('photoLightboxClose')
+  };
+}
+
+function applyPhotoTransform() {
+  const image = document.getElementById('photoLightboxImage');
+
+  if (!image) {
+    return;
+  }
+
+  image.style.transform =
+    'translate3d(' + photoX + 'px, ' + photoY + 'px, 0) scale(' + photoScale + ')';
+}
+
+function resetPhotoZoom() {
+  photoScale = 1;
+  photoX = 0;
+  photoY = 0;
+  photoStartX = 0;
+  photoStartY = 0;
+  photoStartScale = 1;
+  photoDragging = false;
+  photoLastDistance = 0;
+  photoMoved = false;
+  applyPhotoTransform();
+}
+
+function openPhotoLightbox(src, alt) {
+  const elements = getPhotoLightboxElements();
+
+  if (!elements.box || !elements.image) {
+    return;
+  }
+
+  elements.image.src = src;
+  elements.image.alt = alt || 'Фото';
+  elements.box.classList.add('open');
+  elements.box.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('photo-lightbox-open');
+
+  resetPhotoZoom();
+}
+
+function closePhotoLightbox() {
+  const elements = getPhotoLightboxElements();
+
+  if (!elements.box || !elements.image) {
+    return;
+  }
+
+  elements.box.classList.remove('open');
+  elements.box.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('photo-lightbox-open');
+  elements.image.src = '';
+  resetPhotoZoom();
+}
+
+function photoDistance(touch1, touch2) {
+  const dx = touch1.clientX - touch2.clientX;
+  const dy = touch1.clientY - touch2.clientY;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+function photoMidpoint(touch1, touch2) {
+  return {
+    x: (touch1.clientX + touch2.clientX) / 2,
+    y: (touch1.clientY + touch2.clientY) / 2
+  };
+}
+
+function setupPhotoLightbox() {
+  const elements = getPhotoLightboxElements();
+
+  if (!elements.box || !elements.image || !elements.close) {
+    return;
+  }
+
+  elements.close.addEventListener(
+    'click',
+    function(event) {
+      event.stopPropagation();
+      closePhotoLightbox();
+    }
+  );
+
+  elements.box.addEventListener(
+    'click',
+    function(event) {
+      if (event.target === elements.box) {
+        closePhotoLightbox();
+      }
+    }
+  );
+
+  elements.image.addEventListener(
+    'click',
+    function(event) {
+      event.stopPropagation();
+
+      if (photoMoved) {
+        photoMoved = false;
+        return;
+      }
+
+      if (photoScale > 1) {
+        resetPhotoZoom();
+      }
+    }
+  );
+
+  elements.image.addEventListener(
+    'wheel',
+    function(event) {
+      event.preventDefault();
+
+      const direction = event.deltaY < 0 ? 1 : -1;
+      photoScale = Math.min(5, Math.max(1, photoScale + direction * 0.2));
+
+      if (photoScale === 1) {
+        photoX = 0;
+        photoY = 0;
+      }
+
+      applyPhotoTransform();
+    },
+    { passive:false }
+  );
+
+  elements.image.addEventListener(
+    'mousedown',
+    function(event) {
+      if (event.button !== 0 || photoScale <= 1) {
+        return;
+      }
+
+      photoDragging = true;
+      photoMoved = false;
+      photoStartX = event.clientX - photoX;
+      photoStartY = event.clientY - photoY;
+      elements.image.classList.add('dragging');
+      event.preventDefault();
+    }
+  );
+
+  window.addEventListener(
+    'mousemove',
+    function(event) {
+      if (!photoDragging) {
+        return;
+      }
+
+      photoX = event.clientX - photoStartX;
+      photoY = event.clientY - photoStartY;
+      photoMoved = true;
+      applyPhotoTransform();
+    }
+  );
+
+  window.addEventListener(
+    'mouseup',
+    function() {
+      photoDragging = false;
+      elements.image.classList.remove('dragging');
+    }
+  );
+
+  elements.image.addEventListener(
+    'touchstart',
+    function(event) {
+      if (event.touches.length === 2) {
+        photoLastDistance = photoDistance(
+          event.touches[0],
+          event.touches[1]
+        );
+        photoStartScale = photoScale;
+        photoMoved = false;
+        event.preventDefault();
+        return;
+      }
+
+      if (event.touches.length === 1 && photoScale > 1) {
+        photoDragging = true;
+        photoMoved = false;
+        photoStartX = event.touches[0].clientX - photoX;
+        photoStartY = event.touches[0].clientY - photoY;
+        event.preventDefault();
+      }
+    },
+    { passive:false }
+  );
+
+  elements.image.addEventListener(
+    'touchmove',
+    function(event) {
+      if (event.touches.length === 2) {
+        const distance = photoDistance(
+          event.touches[0],
+          event.touches[1]
+        );
+
+        if (photoLastDistance > 0) {
+          photoScale = Math.min(5, Math.max(1, photoStartScale * (distance / photoLastDistance)));
+
+          if (photoScale === 1) {
+            photoX = 0;
+            photoY = 0;
+          }
+
+          applyPhotoTransform();
+          photoMoved = true;
+        }
+
+        event.preventDefault();
+        return;
+      }
+
+      if (event.touches.length === 1 && photoDragging && photoScale > 1) {
+        photoX = event.touches[0].clientX - photoStartX;
+        photoY = event.touches[0].clientY - photoStartY;
+        photoMoved = true;
+        applyPhotoTransform();
+        event.preventDefault();
+      }
+    },
+    { passive:false }
+  );
+
+  elements.image.addEventListener(
+    'touchend',
+    function(event) {
+      if (event.touches.length < 2) {
+        photoLastDistance = 0;
+      }
+
+      if (event.touches.length === 0) {
+        photoDragging = false;
+      }
+    },
+    { passive:true }
+  );
+
+  document.addEventListener(
+    'keydown',
+    function(event) {
+      const isOpen = elements.box.classList.contains('open');
+
+      if (isOpen && event.key === 'Escape') {
+        closePhotoLightbox();
+      }
+    }
+  );
+}
+
+
+// =====================================================
+// СТАРТ
+// =====================================================
+
+window.addEventListener(
+  'load',
+  function() {
+
+    setupPhotoLightbox();
+    setupSearch();
+    setBreadcrumb('', '');
+
+    loadSections();
+
+  }
+);
+
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('service-worker.js').catch(function (error) {
+      console.error('Не вдалося увімкнути офлайн-режим:', error);
+    });
+  });
+}
+</script>
+</body>
+</html>

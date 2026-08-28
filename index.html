@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="Підтримка Поруч — навчальні матеріали та практичні інструкції.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Підтримка поруч">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Підтримка Поруч</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; font-family: Arial, sans-serif; }
+    body { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 24px; background: linear-gradient(160deg, #0b1f3a, #123b63); color: #fff; }
+    .card { width: 100%; max-width: 440px; padding: 36px 24px; text-align: center; background: #fff; color: #162235; border-radius: 24px; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+    .logo { width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 24px; overflow: hidden; background: #0b1f3a; }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { margin: 0 0 12px; font-size: 28px; font-weight: 800; }
+    p { margin: 0 auto 26px; max-width: 340px; line-height: 1.5; color: #566274; }
+    button { width: 100%; border: none; border-radius: 14px; padding: 17px; background: #0b1f3a; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+    button:active { transform: scale(.99); }
+    #install { display: none; margin-top: 10px; background: #e9eef5; color: #0b1f3a; }
+    .note { margin-top: 18px; font-size: 12px; color: #7a8594; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo"><img src="icon-192.png" alt="Підтримка Поруч"></div>
+    <h1>Підтримка Поруч</h1>
+    <p>Навчальні матеріали та практичні інструкції. Працює без інтернету після першого завантаження.</p>
+    <div id="offlineBox" style="margin:18px 0 22px;text-align:left;padding:16px;border-radius:16px;background:#f2f5f8;">
+      <div style="font-weight:800;margin-bottom:6px;">📥 Підготовка до роботи офлайн</div>
+      <div id="offlineStatus" style="font-size:14px;color:#566274;margin-bottom:10px;">Перевіряємо матеріали…</div>
+      <div style="height:10px;background:#dfe5eb;border-radius:999px;overflow:hidden;">
+        <div id="offlineBar" style="height:100%;width:0%;background:#0b1f3a;transition:width .25s ease;"></div>
+      </div>
+      <div id="offlinePercent" style="font-size:13px;font-weight:700;margin-top:7px;text-align:right;">0%</div>
+    </div>
+    <button id="start" disabled style="opacity:.55">ПОЧАТИ</button>
+    <button id="install">➕ ДОДАТИ НА ГОЛОВНИЙ ЕКРАН</button>
+    <div class="note">Після встановлення застосунок відкриватиметься окремим вікном.</div>
+  </main>
+  <script>
+    const startButton = document.getElementById('start');
+const offlineStatus = document.getElementById('offlineStatus');
+const offlineBar = document.getElementById('offlineBar');
+const offlinePercent = document.getElementById('offlinePercent');
+
+function setOfflineProgress(percent, text) {
+  const p = Math.max(0, Math.min(100, Number(percent) || 0));
+  offlineBar.style.width = p + '%';
+  offlinePercent.textContent = p + '%';
+  if (text) offlineStatus.textContent = text;
+}
+function markOfflineReady() {
+  setOfflineProgress(100, 'Матеріали завантажені. Методичка готова до роботи офлайн.');
+  startButton.disabled = false;
+  startButton.style.opacity = '1';
+}
+startButton.addEventListener('click', function () { window.location.href = 'app.html'; });
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', function(event) {
+    const d = event.data || {};
+    if (d.type === 'OFFLINE_PROGRESS') setOfflineProgress(d.percent, 'Завантажуємо матеріали для офлайн-роботи…');
+    if (d.type === 'OFFLINE_READY') markOfflineReady();
+  });
+  window.addEventListener('load', async function () {
+    try {
+      await navigator.serviceWorker.register('service-worker.js');
+      await navigator.serviceWorker.ready;
+      if (navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({type:'PRECACHE_OFFLINE'});
+      } else {
+        navigator.serviceWorker.addEventListener('controllerchange', function once() {
+          navigator.serviceWorker.removeEventListener('controllerchange', once);
+          if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({type:'PRECACHE_OFFLINE'});
+        });
+      }
+    } catch (e) {
+      offlineStatus.textContent = '⚠️ Не вдалося підготувати офлайн-режим. Перевірте з’єднання.';
+      startButton.disabled = false; startButton.style.opacity = '1';
+    }
+  });
+} else {
+  offlineStatus.textContent = '⚠️ Цей браузер не підтримує офлайн-режим.';
+  startButton.disabled = false; startButton.style.opacity = '1';
+}
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault(); deferredPrompt = event; document.getElementById('install').style.display = 'block';
+    });
+    document.getElementById('install').addEventListener('click', async function () {
+      if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById('install').style.display = 'none';
+    });
+    if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('service-worker.js').catch(console.error); });
+  </script>
+</body>
+</html>
